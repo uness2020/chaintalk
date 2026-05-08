@@ -1,0 +1,92 @@
+{
+  "counter": 1,
+  "documents": {
+    "DOC_1778254274198_749535c7": {
+      "id": "DOC_1778254274198_749535c7",
+      "type": "demande",
+      "sender": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "receiver": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "data": {
+        "productName": "pc",
+        "productId": "product_1778251690130_ano8cw9ck",
+        "quantity": "100",
+        "description": "",
+        "deliveryDate": "",
+        "budget": "500",
+        "currency": "ETH",
+        "actionType": "demande",
+        "createdAt": "2026-05-08T15:31:10.727Z",
+        "partner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      },
+      "conversationId": "conv_0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc_0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "status": "completed",
+      "timestamp": "2026-05-08T15:31:14.198Z",
+      "txHash": "0x04ff613a7c1b5b50eb4188e1dba73e1ef4db5c3506c4ad584f63332a67eac5b1",
+      "blockchainId": "1"
+    },
+    "DOC_1778254305606_d2f21975": {
+      "id": "DOC_1778254305606_d2f21975",
+      "type": "devis",
+      "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "data": {
+        "unitPrice": "5",
+        "totalPrice": "500",
+        "currency": "ETH",
+        "validUntil": "2026-06-08",
+        "deliveryTime": "",
+        "terms": "",
+        "notes": "",
+        "actionType": "devis",
+        "createdAt": "2026-05-08T15:31:42.402Z",
+        "partner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "conversationId": "conv_0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc_0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "status": "completed",
+      "timestamp": "2026-05-08T15:31:45.606Z",
+      "txHash": "0x9852f361970213e38b5deb7b2b17855263a97709815ba35965c1cd65d6cafc37",
+      "blockchainId": "2"
+    },
+    "DOC_1778254334680_9c701a74": {
+      "id": "DOC_1778254334680_9c701a74",
+      "type": "commande",
+      "sender": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "receiver": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "data": {
+        "orderNumber": "ord-1",
+        "quantity": "100",
+        "deliveryAddress": "marrakech",
+        "deliveryDate": "",
+        "notes": "",
+        "actionType": "commande",
+        "createdAt": "2026-05-08T15:32:11.152Z",
+        "partner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      },
+      "conversationId": "conv_0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc_0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "status": "completed",
+      "timestamp": "2026-05-08T15:32:14.680Z",
+      "txHash": "0xf6d4028cace0542fd1a4e075f81af5ef9597928d24e1a6b1cfa00118d49bf53d",
+      "blockchainId": "3"
+    },
+    "DOC_1778254367389_77bfd072": {
+      "id": "DOC_1778254367389_77bfd072",
+      "type": "livraison",
+      "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "data": {
+        "trackingNumber": "trk1",
+        "carrier": "fedex",
+        "estimatedDelivery": "2026-06-12",
+        "notes": "",
+        "actionType": "livraison",
+        "createdAt": "2026-05-08T15:32:43.600Z",
+        "partner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "conversationId": "conv_0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc_0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "status": "completed",
+      "timestamp": "2026-05-08T15:32:47.389Z",
+      "txHash": "0x923639468d900980acb63b5bf25d2b9c911ebba68039352f91fd5aa6a23b4f21",
+      "blockchainId": "4"
+    }
+  }
+}

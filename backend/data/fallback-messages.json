@@ -1,0 +1,62 @@
+{
+  "fallback_1776430816718_6eyk0fv1v": {
+    "id": "1776430815228",
+    "conversationId": "conv_0x6a50ba5fcbe9c7842a0b0dffab227dea4fe60a6d_0xefbae0a75877033dfd7e63b3f1c48332dc92dc8c",
+    "senderId": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+    "senderAddress": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+    "type": "text",
+    "content": "hello",
+    "metadata": {
+      "sender": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+      "receiver": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C"
+    },
+    "timestamp": "2026-04-17T13:00:16.718Z",
+    "version": "1.0",
+    "fallback": true
+  },
+  "fallback_1776430825332_u7roaj6bw": {
+    "id": "1776430824253",
+    "conversationId": "conv_0x6a50ba5fcbe9c7842a0b0dffab227dea4fe60a6d_0xefbae0a75877033dfd7e63b3f1c48332dc92dc8c",
+    "senderId": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+    "senderAddress": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+    "type": "text",
+    "content": "hii ",
+    "metadata": {
+      "sender": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+      "receiver": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d"
+    },
+    "timestamp": "2026-04-17T13:00:25.332Z",
+    "version": "1.0",
+    "fallback": true
+  },
+  "fallback_1776430916280_p7nvm32gk": {
+    "id": "1776430914948",
+    "conversationId": "conv_0x6a50ba5fcbe9c7842a0b0dffab227dea4fe60a6d_0xefbae0a75877033dfd7e63b3f1c48332dc92dc8c",
+    "senderId": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+    "senderAddress": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+    "type": "text",
+    "content": "youness",
+    "metadata": {
+      "sender": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d",
+      "receiver": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C"
+    },
+    "timestamp": "2026-04-17T13:01:56.280Z",
+    "version": "1.0",
+    "fallback": true
+  },
+  "fallback_1776431173375_wfeqqkhj4": {
+    "id": "1776431172205",
+    "conversationId": "conv_0x6a50ba5fcbe9c7842a0b0dffab227dea4fe60a6d_0xefbae0a75877033dfd7e63b3f1c48332dc92dc8c",
+    "senderId": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+    "senderAddress": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+    "type": "text",
+    "content": "hi12345",
+    "metadata": {
+      "sender": "0xEfBAE0a75877033dFD7E63B3f1c48332Dc92dc8C",
+      "receiver": "0x6A50ba5FcBe9C7842A0b0DFFaB227dEA4fE60a6d"
+    },
+    "timestamp": "2026-04-17T13:06:13.375Z",
+    "version": "1.0",
+    "fallback": true
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "folders": [
+    { "name": "🏠 Root",      "path": "." },
+    { "name": "⚛️  Frontend", "path": "frontend" },
+    { "name": "🚀 Backend",   "path": "backend" },
+    { "name": "⛓️  Contracts","path": "contracts" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "emmet.includeLanguages": { "javascript": "javascriptreact" },
+    "files.associations": { "*.sol": "solidity" },
+    "tailwindCSS.includeLanguages": { "javascript": "javascript", "javascriptreact": "javascriptreact" },
+    "[javascript]":      { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[solidity]":        { "editor.defaultFormatter": "NomicFoundation.hardhat-solidity" },
+    "eslint.workingDirectories": ["frontend", "backend"],
+    "search.exclude": { "**/node_modules": true, "**/dist": true, "**/artifacts": true, "**/cache": true },
+    "terminal.integrated.env.linux":   { "NODE_ENV": "development" },
+    "terminal.integrated.env.osx":     { "NODE_ENV": "development" },
+    "terminal.integrated.env.windows": { "NODE_ENV": "development" }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss",
+      "NomicFoundation.hardhat-solidity",
+      "formulahendry.auto-rename-tag",
+      "christian-kohler.path-intellisense",
+      "ms-vscode.vscode-typescript-next",
+      "PKief.material-icon-theme",
+      "rangav.vscode-thunder-client",
+      "cweijan.vscode-postgresql-client2",
+      "ritwickdey.LiveServer"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug Backend",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🚀 Backend}",
+        "program": "${workspaceFolder:🚀 Backend}/src/index.js",
+        "envFile": "${workspaceFolder:🚀 Backend}/.env",
+        "restart": true,
+        "runtimeExecutable": "nodemon",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Debug Backend (node)",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:🚀 Backend}",
+        "program": "${workspaceFolder:🚀 Backend}/src/index.js",
+        "envFile": "${workspaceFolder:🚀 Backend}/.env",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start All (dev)",
+        "type": "shell",
+        "command": "npm run dev",
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:⚛️  Frontend}" },
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder:🚀 Backend}" },
+        "presentation": { "reveal": "always", "panel": "new" },
+        "problemMatcher": []
+      },
+      {
+        "label": "DB Migrate",
+        "type": "shell",
+        "command": "npm run db:migrate",
+        "options": { "cwd": "${workspaceFolder:🚀 Backend}" },
+        "presentation": { "reveal": "always", "panel": "shared" },
+        "problemMatcher": []
+      },
+      {
+        "label": "DB Seed",
+        "type": "shell",
+        "command": "npm run db:seed",
+        "options": { "cwd": "${workspaceFolder:🚀 Backend}" },
+        "presentation": { "reveal": "always", "panel": "shared" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Docker Up",
+        "type": "shell",
+        "command": "docker-compose up -d",
+        "presentation": { "reveal": "always", "panel": "shared" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Compile Contracts",
+        "type": "shell",
+        "command": "npx hardhat compile",
+        "options": { "cwd": "${workspaceFolder:⛓️  Contracts}" },
+        "presentation": { "reveal": "always", "panel": "shared" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Test Contracts",
+        "type": "shell",
+        "command": "npx hardhat test",
+        "options": { "cwd": "${workspaceFolder:⛓️  Contracts}" },
+        "presentation": { "reveal": "always", "panel": "shared" },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

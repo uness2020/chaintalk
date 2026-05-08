@@ -1,0 +1,17 @@
+{
+  "name": "chaintalk-b2b",
+  "version": "1.0.0",
+  "description": "ChainTalk B2B - Web2.5 B2B Trade Platform",
+  "private": true,
+  "workspaces": ["frontend", "backend", "contracts"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../contracts && npm install",
+    "build": "cd frontend && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0a0c11;
+  color: #f0f2f7;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2d3039; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3d4049; }
+
+/* Custom components */
+@layer components {
+  .btn-primary {
+    @apply bg-brand-blue text-white font-medium px-4 py-2 rounded-lg transition-colors hover:bg-brand-blue2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply border border-brand-blue text-blue-300 px-4 py-2 rounded-lg transition-colors hover:bg-blue-500/10;
+  }
+  .btn-ghost {
+    @apply border border-[#2d3039] text-text-secondary px-4 py-2 rounded-lg transition-colors hover:text-text-primary hover:border-brand-blue;
+  }
+  .card {
+    @apply bg-bg-tertiary border border-[#2d3039] rounded-lg p-4;
+  }
+  .input {
+    @apply w-full bg-bg-elevated border border-[#2d3039] rounded-lg px-3 py-2 text-text-primary text-sm outline-none focus:border-brand-blue transition-colors placeholder:text-text-faint;
+  }
+  .label {
+    @apply block text-xs text-text-secondary mb-1;
+  }
+  .chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs border border-[#2d3039] bg-bg-elevated text-text-secondary cursor-pointer transition-colors hover:border-brand-blue hover:text-text-primary;
+  }
+  .chip-success {
+    @apply border-brand-green/50 text-green-400;
+  }
+  .status-confirmed { @apply bg-green-500/10 text-green-400 border border-green-500/30; }
+  .status-escrow    { @apply bg-purple-500/10 text-purple-300 border border-purple-500/30; }
+  .status-pending   { @apply bg-amber-500/10 text-amber-300 border border-amber-500/30; }
+  .status-failed    { @apply bg-red-500/10 text-red-400 border border-red-500/30; }
+}
