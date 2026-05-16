@@ -26,11 +26,9 @@ server.on('error', (err) => {
 
 process.on('SIGTERM', () => {
   console.log('\nShutting down gracefully...')
-  blockchainListener.stop()
   server.close(() => process.exit(0))
 })
 
 process.on('SIGINT', () => {
-  blockchainListener.stop()
   server.close(() => process.exit(0))
 })

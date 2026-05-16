@@ -4,7 +4,7 @@ import escrowService from '../services/escrowService.js'
 import api from '../utils/api'
 import { useWallet } from '../context/WalletContext.jsx'
 
-export default function B2BWorkflowTracker({ conversationId, partnerAddress }) {
+export default function B2BWorkflowTracker({ conversationId, partnerAddress, onStartNewPurchase, refreshTrigger }) {
   const { account, provider } = useWallet()
   const [workflow, setWorkflow] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -24,7 +24,7 @@ export default function B2BWorkflowTracker({ conversationId, partnerAddress }) {
     if (conversationId && partnerAddress) {
       loadWorkflow()
     }
-  }, [conversationId, partnerAddress, account])
+  }, [conversationId, partnerAddress, account, refreshTrigger])
 
   // Reload workflow when documents change
   useEffect(() => {
@@ -75,20 +75,35 @@ export default function B2BWorkflowTracker({ conversationId, partnerAddress }) {
   }
 
   const updateWorkflowStatus = async (docs = documents) => {
+    // Detect if a new cycle started (Demande after last Paiement)
+    const paiementDocs = docs.filter(d => d.type === 'paiement')
+    const lastPaiement = paiementDocs.length > 0 ? paiementDocs[paiementDocs.length - 1] : null
+    
+    const demandeDocs = docs.filter(d => d.type === 'demande')
+    const lastDemande = demandeDocs.length > 0 ? demandeDocs[demandeDocs.length - 1] : null
+    
+    const isNewCycle = lastDemande && lastPaiement &&
+      new Date(lastDemande.timestamp) > new Date(lastPaiement.timestamp)
+    
+    // Only consider docs from the current cycle
+    let cycleDocs = docs
+    if (isNewCycle) {
+      const cutoff = new Date(lastPaiement.timestamp)
+      cycleDocs = docs.filter(d => new Date(d.timestamp) > cutoff)
+    }
+    
     const workflowStatus = {}
     
     for (const step of steps) {
-      // Find the latest document of this type
-      const stepDocs = docs.filter(d => d.type.toLowerCase() === step.id || d.type === step.id.toUpperCase())
+      const stepDocs = cycleDocs.filter(d => d.type.toLowerCase() === step.id || d.type === step.id.toUpperCase())
       
       if (stepDocs.length > 0) {
         const latestDoc = stepDocs[stepDocs.length - 1]
         
-        // Check if document is accepted/confirmed
         workflowStatus[step.id] = {
           status: latestDoc.status || 'completed',
           docId: latestDoc.id,
-          blockchainId: latestDoc.blockchainId, // Include blockchain ID
+          blockchainId: latestDoc.blockchainId,
           timestamp: latestDoc.timestamp,
           txHash: latestDoc.txHash,
           sender: latestDoc.sender,
@@ -105,7 +120,6 @@ export default function B2BWorkflowTracker({ conversationId, partnerAddress }) {
     
     setWorkflow(workflowStatus)
     
-    // Find current step (first pending step)
     const stepIndex = steps.findIndex(step => 
       workflowStatus[step.id]?.status === 'pending' || !workflowStatus[step.id]?.docId
     )
@@ -168,21 +182,43 @@ export default function B2BWorkflowTracker({ conversationId, partnerAddress }) {
       </div>
 
       {/* Current Step Info */}
-      <div className="bg-bg-tertiary rounded-lg p-3">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">{steps[currentStep]?.icon}</span>
-          <div>
-            <p className="text-sm font-medium text-text-primary">
-              {steps[currentStep]?.name} - {steps[currentStep]?.description}
-            </p>
-            <p className="text-xs text-text-muted mt-1">
-              {getStepStatus(steps[currentStep]?.id) === 'completed' 
-                ? '✓ Completed' 
-                : 'Waiting for action...'}
-            </p>
+      {currentStep >= steps.length ? (
+        <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="text-2xl">✓</span>
+            <div>
+              <p className="text-sm font-medium text-green-400">Purchase Complete</p>
+              <p className="text-xs text-text-muted mt-1">
+                All steps completed. The transaction is recorded on the blockchain.
+              </p>
+            </div>
+          </div>
+          {onStartNewPurchase && (
+            <button
+              onClick={onStartNewPurchase}
+              className="w-full mt-2 px-4 py-2 bg-brand-blue text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium"
+            >
+              + Start New Purchase
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="bg-bg-tertiary rounded-lg p-3">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl">{steps[currentStep]?.icon}</span>
+            <div>
+              <p className="text-sm font-medium text-text-primary">
+                {steps[currentStep]?.name} - {steps[currentStep]?.description}
+              </p>
+              <p className="text-xs text-text-muted mt-1">
+                {getStepStatus(steps[currentStep]?.id) === 'completed' 
+                  ? '✓ Completed' 
+                  : 'Waiting for action...'}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Secure Payment Info */}
       {currentStep === 5 && (

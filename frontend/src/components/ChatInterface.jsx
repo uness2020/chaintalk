@@ -28,6 +28,7 @@ const ChatInterface = () => {
   const [loadingProducts, setLoadingProducts] = useState(false)
   const [workflowDocuments, setWorkflowDocuments] = useState([])
   const [previousDocument, setPreviousDocument] = useState(null)
+  const [refreshTrigger, setRefreshTrigger] = useState(0)
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
@@ -162,6 +163,16 @@ const ChatInterface = () => {
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleStartNewPurchase = () => {
+    setWorkflowDocuments([])
+    setB2bStep('demande')
+    setShowB2BActions(true)
+    setRefreshTrigger(prev => prev + 1)
+    if (selectedUser?.address) {
+      loadPartnerProducts(selectedUser.address)
+    }
   }
 
   const getConversationId = (userAddress) => {
@@ -487,43 +498,41 @@ const ChatInterface = () => {
           console.log('[Chat] Looking for DEMANDE in workflowDocuments:', workflowDocuments)
           console.log('[Chat] All document types:', workflowDocuments.map(d => ({ type: d.type, blockchainId: d.blockchainId })))
           
-          const demandeDoc = workflowDocuments.find(d => 
+          const demandeDocs = workflowDocuments.filter(d => 
             d.type?.toLowerCase() === 'demande' || 
             d.type === 'DEMANDE' || 
             d.type === 'DEMANDE_PRIX'
           )
+          const demandeDoc = demandeDocs[demandeDocs.length - 1]
           
           console.log('[Chat] Found demandeDoc:', demandeDoc)
           
           if (!demandeDoc) {
             throw new Error('No DEMANDE found in current conversation. Please create a DEMANDE first.')
           }
-          if (!demandeDoc.blockchainId) {
-            throw new Error('DEMANDE exists but has no blockchain ID. The blockchain transaction may have failed.')
-          }
           
           console.log('[Chat] Creating DEVIS with demandeId:', demandeDoc.blockchainId)
           result = await b2bWorkflowService.createDevis(demandeDoc.blockchainId, documentData)
           break
         case 'commande':
-          // Get the devisId from previous document
-          const devisDoc = workflowDocuments.find(d => d.type === 'devis')
+          const devisDocs = workflowDocuments.filter(d => d.type === 'devis')
+          const devisDoc = devisDocs[devisDocs.length - 1]
           if (!devisDoc?.blockchainId) {
             throw new Error('No DEVIS found. Please create a DEVIS first.')
           }
           result = await b2bWorkflowService.createCommande(devisDoc.blockchainId, documentData)
           break
         case 'livraison':
-          // Get the commandeId from previous document
-          const commandeDoc = workflowDocuments.find(d => d.type === 'commande')
+          const commandeDocs = workflowDocuments.filter(d => d.type === 'commande')
+          const commandeDoc = commandeDocs[commandeDocs.length - 1]
           if (!commandeDoc?.blockchainId) {
             throw new Error('No COMMANDE found. Please create a COMMANDE first.')
           }
           result = await b2bWorkflowService.createLivraison(commandeDoc.blockchainId, documentData)
           break
         case 'facture':
-          // Get the livraisonId from previous document
-          const livraisonDoc = workflowDocuments.find(d => d.type === 'livraison')
+          const livraisonDocs = workflowDocuments.filter(d => d.type === 'livraison')
+          const livraisonDoc = livraisonDocs[livraisonDocs.length - 1]
           if (!livraisonDoc?.blockchainId) {
             throw new Error('No LIVRAISON found. Please create a LIVRAISON first.')
           }
@@ -539,8 +548,8 @@ const ChatInterface = () => {
               documentData.amount
             )
           } else {
-            // Get the factureId from previous document
-            const factureDoc = workflowDocuments.find(d => d.type === 'facture')
+            const factureDocs = workflowDocuments.filter(d => d.type === 'facture')
+            const factureDoc = factureDocs[factureDocs.length - 1]
             if (!factureDoc?.blockchainId) {
               throw new Error('No FACTURE found. Please create a FACTURE first.')
             }
@@ -611,7 +620,10 @@ const ChatInterface = () => {
       }])
       
       // Reload workflow documents from backend to ensure consistency
-      setTimeout(() => loadWorkflowDocuments(), 500)
+      setTimeout(() => {
+        loadWorkflowDocuments()
+        setRefreshTrigger(prev => prev + 1)
+      }, 500)
 
       setShowB2BActions(false)
       setB2bStep('')
@@ -831,6 +843,8 @@ const ChatInterface = () => {
               <B2BWorkflowTracker 
                 conversationId={getConversationId(selectedUser.address)}
                 partnerAddress={selectedUser.address}
+                onStartNewPurchase={handleStartNewPurchase}
+                refreshTrigger={refreshTrigger}
               />
             </div>
 

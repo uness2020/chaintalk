@@ -203,7 +203,7 @@ class B2BWorkflowService {
       const ipfsHash = await this.uploadToIPFS(documentData, `paiement_${Date.now()}`)
       const counterBefore = await this.contract.documentCounter()
       
-      const tx = await this.contract.createPaiement(factureId, ipfsHash)
+      const tx = await this.contract.confirmPaiement(factureId, ipfsHash)
       await tx.wait()
       
       const counterAfter = await this.contract.documentCounter()

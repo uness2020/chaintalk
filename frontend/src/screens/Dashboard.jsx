@@ -3,7 +3,7 @@ import { useWallet } from '../context/WalletContext.jsx'
 import b2bWorkflow from '../services/b2bWorkflow.js'
 
 export default function Dashboard() {
-  const { account } = useWallet()
+  const { account, provider: walletProvider } = useWallet()
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState({
     totalDemands: 0,
@@ -29,8 +29,12 @@ export default function Dashboard() {
     const initializeAndFetch = async () => {
       if (account) {
         console.log('🔄 Initializing B2B Workflow contract...')
-        const provider = window.ethereum
-        const initialized = await b2bWorkflow.initialize(provider)
+        if (!walletProvider) {
+          console.error('Wallet provider not available')
+          setLoading(false)
+          return
+        }
+        const initialized = await b2bWorkflow.initialize(walletProvider)
         console.log('✅ Contract initialization result:', initialized)
         if (initialized) {
           console.log('📊 Fetching dashboard data...')

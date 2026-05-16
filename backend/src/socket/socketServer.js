@@ -1,6 +1,5 @@
 const { Server } = require('socket.io')
 const jwt = require('jsonwebtoken')
-const { query } = require('../db/index')
 const ipfsService = require('../services/ipfsService')
 
 let io

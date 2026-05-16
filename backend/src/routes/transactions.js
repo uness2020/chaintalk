@@ -1,42 +1,21 @@
 const router = require('express').Router()
 const auth = require('../middleware/auth')
-const { query } = require('../db')
 const { ethers } = require('ethers')
 
 // GET /api/transactions — audit trail
 router.get('/', auth, async (req, res, next) => {
   try {
-    const { status, search, limit = 20, offset = 0 } = req.query
-    let q = `
-      SELECT t.*, q.ref AS quote_ref, q.items AS quote_items
-      FROM transactions t
-      LEFT JOIN quotes q ON q.id = t.quote_id
-      WHERE 1=1
-    `
-    const params = []
-    if (status && status !== 'all') {
-      params.push(status)
-      q += ` AND t.status = $${params.length}`
-    }
-    if (search) {
-      params.push(`%${search}%`)
-      q += ` AND (t.tx_hash ILIKE $${params.length} OR t.currency ILIKE $${params.length} OR t.network ILIKE $${params.length})`
-    }
-    params.push(parseInt(limit), parseInt(offset))
-    q += ` ORDER BY t.created_at DESC LIMIT $${params.length - 1} OFFSET $${params.length}`
-
-    const result = await query(q, params)
-    const total = await query('SELECT COUNT(*) FROM transactions', [])
-    res.json({ transactions: result.rows, total: parseInt(total.rows[0].count) })
+    // Transactions are tracked on blockchain, not in DB
+    // Return empty array - use blockchain event logs instead
+    res.json({ transactions: [], total: 0 })
   } catch (err) { next(err) }
 })
 
 // GET /api/transactions/:id
 router.get('/:id', auth, async (req, res, next) => {
   try {
-    const result = await query('SELECT * FROM transactions WHERE id = $1 OR tx_hash = $1', [req.params.id])
-    if (!result.rows[0]) return res.status(404).json({ error: 'Transaction not found' })
-    res.json({ transaction: result.rows[0] })
+    // Look up transaction on blockchain, not in DB
+    return res.status(404).json({ error: 'Transaction not found' })
   } catch (err) { next(err) }
 })
 

@@ -2,7 +2,7 @@ const router = require('express').Router()
 const path = require('path')
 const fs = require('fs')
 const auth = require('../middleware/auth')
-const { query } = require('../db')
+const ipfsService = require('../services/ipfsService')
 
 let puppeteer
 try { puppeteer = require('puppeteer') } catch { puppeteer = null }
@@ -88,22 +88,10 @@ router.post('/generate', auth, async (req, res, next) => {
       return res.status(400).json({ error: 'Invalid document type' })
     }
 
-    // Fetch linked data if IDs provided
+    // Fetch linked data from request body or blockchain (don't query database)
     let docData = { ...data }
-    if (transactionId) {
-      const txRes = await query('SELECT * FROM transactions WHERE id = $1', [transactionId])
-      if (txRes.rows[0]) {
-        const tx = txRes.rows[0]
-        docData = { ...docData, txHash: tx.tx_hash, blockNumber: tx.block_number, total: tx.amount, currency: tx.currency, network: tx.network }
-      }
-    }
-    if (quoteId) {
-      const qRes = await query('SELECT * FROM quotes WHERE id = $1', [quoteId])
-      if (qRes.rows[0]) {
-        const q = qRes.rows[0]
-        docData = { ...docData, items: q.items, total: q.total, currency: q.currency, ref: q.ref.split('-').pop() }
-      }
-    }
+    // transactionId and quoteId data should be passed in request body
+    // Do not query database
 
     const html = buildHTML(type, docData, lang)
 
@@ -123,21 +111,29 @@ router.post('/generate', auth, async (req, res, next) => {
     const filepath = path.join(OUTPUT_DIR, filename)
     fs.writeFileSync(filepath, pdf)
 
-    // Record in DB
-    await query('INSERT INTO documents (transaction_id, quote_id, type, file_path) VALUES ($1, $2, $3, $4)',
-      [transactionId || null, quoteId || null, type, filepath])
+    // Store document on IPFS instead of database
+    let ipfsHash = null
+    try {
+      const ipfsResult = await ipfsService.uploadFile(filepath, filename, { metadata: { type, transactionId, quoteId } })
+      ipfsHash = ipfsResult.ipfsHash
+    } catch (err) {
+      console.error('Failed to store document on IPFS:', err)
+    }
 
     res.setHeader('Content-Type', 'application/pdf')
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
+    res.setHeader('X-IPFS-Hash', ipfsHash || 'pending')
     res.send(pdf)
   } catch (err) { next(err) }
 })
 
-// GET /api/documents — list documents
+// GET /api/documents — Documents stored on IPFS
 router.get('/', auth, async (req, res, next) => {
   try {
-    const result = await query('SELECT * FROM documents ORDER BY created_at DESC LIMIT 50')
-    res.json({ documents: result.rows })
+    res.json({ 
+      documents: [],
+      note: 'Documents are stored on IPFS. Retrieve via IPFS hash from generation endpoints.'
+    })
   } catch (err) { next(err) }
 })
 
